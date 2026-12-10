@@ -1,0 +1,57 @@
+{
+  "name": "maxaeo",
+  "version": "0.1.0",
+  "description": "AI visibility API client: ask ChatGPT, Perplexity, Gemini, Google AI Mode, DeepSeek, Doubao, Kimi and more through their real web apps and get the answer plus cited sources.",
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "bin": {
+    "maxaeo": "cli.js"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "cli.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "ai visibility",
+    "geo",
+    "aeo",
+    "generative engine optimization",
+    "llm monitoring",
+    "brand monitoring",
+    "chatgpt",
+    "perplexity",
+    "gemini",
+    "google ai mode",
+    "deepseek",
+    "doubao",
+    "kimi",
+    "mcp",
+    "seo"
+  ],
+  "homepage": "https://maxaeo.ai/ai-visibility-api/?utm_source=npm&utm_medium=sdk",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/maxaeo/maxaeo-node.git"
+  },
+  "bugs": {
+    "url": "https://github.com/maxaeo/maxaeo-node/issues"
+  },
+  "author": "MaxAEO <support@maxaeo.ai>",
+  "license": "MIT"
+}
