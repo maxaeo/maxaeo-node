@@ -104,7 +104,7 @@ export interface ListTasksFilters {
 export interface ClientOptions {
   /** defaults to process.env.MAXAEO_API_KEY */
   apiKey?: string;
-  /** "global" = maxaeo.ai (default), "cn" = maxaeo.cn; the same key works on both */
+  /** API host; leave unset for maxaeo.ai */
   region?: "global" | "cn";
   baseUrl?: string;
   timeoutMs?: number;

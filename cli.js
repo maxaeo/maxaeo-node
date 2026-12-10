@@ -6,14 +6,12 @@ import { fileURLToPath } from "node:url";
 import { MaxAEO, MaxAEOError, APIConnectionError, mentions, VERSION } from "./index.js";
 
 const SIGNUP = "New accounts get 100 free credits: https://maxaeo.ai/developers/?utm_source=npm&utm_medium=sdk";
-const HELP = `maxaeo ${VERSION}: ask ChatGPT, Perplexity, Gemini, DeepSeek, Doubao and more through their real web apps.
+const HELP = `maxaeo ${VERSION}: ask ChatGPT, Perplexity, Gemini, Google AI Mode and more through their real web apps.
 Needs MAXAEO_API_KEY. ${SIGNUP}
 
   maxaeo platforms [--json]
   maxaeo ask "<question>" [-p chatgpt,perplexity] [--brand A,B] [--p1] [--thinking] [--country US] [--no-answer] [--json]
-  maxaeo get <task_id> [--brand A,B] [--json]
-
-  --region global|cn   API host: maxaeo.ai (default) or maxaeo.cn`;
+  maxaeo get <task_id> [--brand A,B] [--json]`;
 
 function printTask(t, brands, showAnswer = true) {
   let head = `[${t.platform}] ${t.status}`;

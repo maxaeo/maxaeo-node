@@ -1,8 +1,8 @@
-// MaxAEO API client: ask ChatGPT, Perplexity, Gemini, DeepSeek, Doubao and other AI
+// MaxAEO API client: ask ChatGPT, Perplexity, Gemini, Google AI Mode and other AI
 // platforms through their real web apps; get the answer and the sources they cite.
-// Docs: https://maxaeo.ai/docs/developers/  ·  中文文档: https://maxaeo.cn/docs/developers/
+// Docs: https://maxaeo.ai/docs/developers/
 
-export const VERSION = "0.1.0";
+export const VERSION = "0.1.1";
 
 export const BASE_URLS = {
   global: "https://maxaeo.ai/geoapi/geodata/developer",
@@ -61,7 +61,6 @@ export class MaxAEO {
   /**
    * @param {object} [opts]
    * @param {string} [opts.apiKey] defaults to process.env.MAXAEO_API_KEY
-   * @param {"global"|"cn"} [opts.region] maxaeo.ai (default) or maxaeo.cn; the same key works on both
    * @param {string} [opts.baseUrl]
    * @param {number} [opts.timeoutMs=30000]
    * @param {number} [opts.maxRetries=3]
@@ -70,11 +69,8 @@ export class MaxAEO {
     const env = typeof process !== "undefined" ? process.env : {};
     this.apiKey = (opts.apiKey || env.MAXAEO_API_KEY || "").trim();
     if (!this.apiKey) {
-      throw new AuthenticationError(
-        1030,
-        "缺少 API Key：传 apiKey 或设置环境变量 MAXAEO_API_KEY。新账号送 100 点：https://maxaeo.cn/developers/",
-        "Missing API key: pass apiKey or set MAXAEO_API_KEY. New accounts get 100 free credits: https://maxaeo.ai/developers/",
-      );
+      const msg = "Missing API key: pass apiKey or set MAXAEO_API_KEY. New accounts get 100 free credits: https://maxaeo.ai/developers/";
+      throw new AuthenticationError(1030, msg, msg);
     }
     const region = (opts.region || env.MAXAEO_REGION || "global").toLowerCase();
     if (!BASE_URLS[region]) throw new Error(`region must be one of ${Object.keys(BASE_URLS).join(", ")}`);
