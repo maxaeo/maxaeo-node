@@ -1,6 +1,6 @@
 {
   "name": "maxaeo",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "AI visibility API client: ask ChatGPT, Perplexity, Gemini, Google AI Mode and more through their real web apps and get the answer plus cited sources.",
   "type": "module",
   "main": "./index.js",

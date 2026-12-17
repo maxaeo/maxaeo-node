@@ -16,7 +16,11 @@ Needs MAXAEO_API_KEY. ${SIGNUP}
 function printTask(t, brands, showAnswer = true) {
   let head = `[${t.platform}] ${t.status}`;
   if (t.status === "succeeded") head += ` · ${t.credits} credits`;
-  else if (t.error_message) head += ` · ${t.error_code}: ${t.error_message}`;
+  else if (t.error_code) {
+    // The API may word the message in Chinese; on the global site only the code is shown then.
+    const global = (process.env.MAXAEO_REGION || "global").toLowerCase() === "global";
+    head += ` · ${t.error_code}` + (t.error_message && !(global && /[\u4e00-\u9fff]/.test(t.error_message)) ? `: ${t.error_message}` : "");
+  }
   console.log(head);
   if (t.status !== "succeeded") return;
   if (brands.length) {

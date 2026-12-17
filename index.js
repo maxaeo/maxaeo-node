@@ -2,7 +2,7 @@
 // platforms through their real web apps; get the answer and the sources they cite.
 // Docs: https://maxaeo.ai/docs/developers/
 
-export const VERSION = "0.1.1";
+export const VERSION = "0.1.2";
 
 export const BASE_URLS = {
   global: "https://maxaeo.ai/geoapi/geodata/developer",
